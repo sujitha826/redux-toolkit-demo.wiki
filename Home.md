@@ -34,7 +34,8 @@ The new File Structure promoted by RTK follows a “feature” or domain based m
 ├── logo.svg
 ├── serviceWorker.js
 └── setupTests.js
-Redux Store file
+
+## Redux Store file
 The classic Redux store.js boilerplate now has fully slimmed down, Size 0 version of the same store.js file, written now using RTK.
 import { configureStore } from '@reduxjs/toolkit';
 import counterReducer from '../features/counter/counterSlice';
@@ -49,7 +50,7 @@ export const store = configureStore({
 
 All that arcane boilerplate, reduced to one simple function, configureStore(), which creates the store for you and has out of the box Redux DevTools support( this is a chrome extension that allows you to monitor Redux actions being fired and state changes), along with also doubling up as the root reducer function, where you import the reducers from your features and add them to the global state.
 
-Action Creators, API Calls, Async Thunks
+## Action Creators, API Calls, Async Thunks
 In old redux , we have to import some pre-declared action types in ALL CAPS, and then manually dispatch actions if our API call is loading, it resolved successfully with some data or it failed with an error, furthermore, for error handling a separate set of action creators and reducers is needed.
 
 RTK provides us with the createAsyncThunk function, this function allows us to do state changes in the reducer without explicitly having to dispatch loading or error actions, If we do want to dispatch a custom error message to the reducer, we can do this by wrapping our async API call in a try catch block, with the catch block returning rejectWithValue() with the error message as it’s parameter.
@@ -67,7 +68,8 @@ export const Login = createAsyncThunk(
     }
   }
 );
-Reducers in Old Redux compared with Reducers in an RTK Slice file
+
+## Reducers in Old Redux compared with Reducers in an RTK Slice file
 A Reducer in old Redux is an anonymous function that contains a switch case statement that returns a state update according to the action type it receives, these state updates are written to comply with Redux’s immutability of state rule, hence the use of the spread (...) operator to return a new object with copies of the previous state items and updated properties from action payload, or depending on the action type, we also have to write manual reducer state update logic for error messages and loading statuses.
 
 RTK implements the Reducer and makes it easier for the developer to write reducer logic compared to old Redux.The Reducer implementation here is the reducer object, which contains functions. You can think of the reducer object as the switch case statement from old Redux, and the functions in this reducer object can be considered the ‘cases’ in the switch statement.
