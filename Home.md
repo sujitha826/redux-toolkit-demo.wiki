@@ -1,7 +1,8 @@
 Welcome to the redux-toolkit-demo wiki!
 
-Differences and Improvements that RTK brings over Old Redux
-File Structure
+# Differences and Improvements that RTK brings over Old Redux
+
+## File Structure
 Before RTK, actions would live in a folder called actions, reducers would live in a folder called reducers and components would have their own folder, while store.js would live in the root src directory.
 
 The new File Structure promoted by RTK follows a “feature” or domain based model, where every feature has it’s own folder, and that folder contains the components, the “slice” file that will contain it’s reducers and async thunks, and an API file that contains the API declarations.
